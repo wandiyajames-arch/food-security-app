@@ -2,8 +2,9 @@
 NIGERIA FOOD SECURITY EARLY WARNING
 ====================================
 Streamlit application presenting forecasts of Integrated Food Security
-Phase Classification outcomes across Nigeria's 36 states and the Federal
-Capital Territory.
+Phase Classification outcomes for the 27 Nigerian states and the Federal
+Capital Territory assessed by the Cadre Harmonise (the nine states never
+assessed are shown without a forecast).
 
 All model output is precomputed. This application reads prepared tables
 and renders them; it does not load a model or run inference. That keeps
@@ -317,8 +318,9 @@ with hl:
     eyebrow("Integrated Food Security Phase Classification · Forecast")
     st.markdown("# NaijaFoodWatch")
     st.markdown("**Food Security Early Warning for Nigeria**")
-    st.caption("Machine learning forecasts of IPC phases for 36 states and the "
-               "Federal Capital Territory · Research prototype, MSc thesis, "
+    st.caption("Machine learning forecasts of Cadre Harmonisé phases for the 27 "
+               "assessed states and the Federal Capital Territory (states never "
+               "assessed have no forecast) · Research prototype, MSc thesis, "
                "AIMS Senegal. Not an official Cadre Harmonisé product.")
 with hr:
     st.write("")
@@ -688,7 +690,7 @@ with t3:
     if dom is not None and not dom.empty:
         st.write("")
         eyebrow("What the model relies on")
-        st.caption("Share of SHAP attribution by data domain.")
+        st.caption("Share of SHAP attribution by data domain, whole ensemble, test years 2023–2025.")
         label_col, val_col = dom.columns[0], dom.columns[-1]
         dom = dom.sort_values(val_col)
         fig = go.Figure(go.Bar(
@@ -809,11 +811,22 @@ and only 4 in the test years. No claim regarding Emergency-phase detection
 performance is made.
 
 Forecasts use the averaged ensemble of all four models. Driver
-explanations come from SHAP on its XGBoost member.
+explanations come from SHAP on the whole ensemble: each of the four models
+is explained in the same way and the results are averaged.
+
+Only the 27 states and the FCT assessed by the Cadre Harmonisé receive a
+forecast. The nine states never assessed are shown in grey, because no
+forecast for them could be checked against an official phase.
 
 A naive "same phase as now" forecast scores higher overall (Kappa 0.835
 at three months, 0.733 at six) because phases rarely change between
 assessments. The models add skill mainly where the phase changes.
+
+Six-month crisis alerts are a prompt to look closer, not a forecast to act
+on alone: in the test years about five of every six were false alarms.
+
+Only eight southern states were assessed, so southern forecasts are less
+reliable than northern ones.
         """)
 
     st.markdown(

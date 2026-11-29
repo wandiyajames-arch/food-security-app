@@ -1,6 +1,6 @@
 # NaijaFoodWatch
 
-**Food security early warning for Nigeria: machine learning forecasts of IPC phases for 36 states and the Federal Capital Territory, three and six months ahead.**
+**Food security early warning for Nigeria: machine learning forecasts of Cadre Harmonisé phases for the 27 assessed states and the Federal Capital Territory, three and six months ahead (the nine states never assessed have no forecast).**
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://naija-foodwatch-001.streamlit.app/)
 
@@ -35,7 +35,7 @@ The app provides:
 | **Features** | 151 candidates, reduced to 17 (3-month) and 10 (6-month) using training data only |
 | **Base learners** | Logistic Regression, Random Forest, XGBoost, LSTM |
 | **Final model** | **Averaged ensemble (soft voting).** The four models' phase probabilities are averaged and converted to an expected phase. The combination rule was chosen on 2015–2022 data only. |
-| **Explanations** | SHAP values from the XGBoost member |
+| **Explanations** | SHAP values for the whole ensemble (each model explained the same way, then averaged) |
 | **Validation** | Train 2015–2022, test 2023–2025, with an embargo gap that keeps the training labels apart from the test period. Also a spatial holdout by geopolitical zone, a real-time check using only published phases, and naive benchmarks |
 
 ### Performance on the 2023–2025 test period
